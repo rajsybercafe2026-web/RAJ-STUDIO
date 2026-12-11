@@ -19,6 +19,11 @@ import type {
   ShootPackage,
   StudioInfo,
 } from '../types';
+import {
+  createBookingOrderApi,
+  lookupBookingApi,
+  submitInquiryApi,
+} from '../utils/studioApi';
 
 interface BookingSectionProps {
   packages: ShootPackage[];
@@ -104,29 +109,22 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
 
     setSubmitting(true);
     try {
-      const resp = await fetch('/api/payments/create-order', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          clientName: clientName.trim(),
-          clientPhone: cleanDigits,
-          clientEmail: clientEmail.trim(),
-          packageId: selectedPkg.id,
-          shootDate,
-          shootSlot,
-          venue: venue.trim(),
-          notes: notes.trim(),
-          paymentMode,
-        }),
+      const orderData = await createBookingOrderApi({
+        clientName: clientName.trim(),
+        clientPhone: cleanDigits,
+        clientEmail: clientEmail.trim(),
+        packageId: selectedPkg.id,
+        shootDate,
+        shootSlot,
+        venue: venue.trim(),
+        notes: notes.trim(),
+        paymentMode,
       });
-      const data = await resp.json();
-      if (!resp.ok) {
-        setFormError(data.error || 'Could not initialize booking order.');
-        return;
-      }
-      onOrderCreated(data as CreateOrderResponse);
-    } catch {
-      setFormError('Network error while starting checkout. Please try again.');
+      onOrderCreated(orderData);
+    } catch (err) {
+      setFormError(
+        err instanceof Error ? err.message : 'Could not initialize booking order.'
+      );
     } finally {
       setSubmitting(false);
     }
@@ -149,29 +147,20 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
 
     setInqSubmitting(true);
     try {
-      const resp = await fetch('/api/inquiries', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: inqName.trim(),
-          phone: cleanDigits,
-          eventType: `${selectedPkg.name} (₹${selectedPkg.fullPriceInr.toLocaleString('en-IN')})`,
-          eventDate: inqDate || 'Flexible',
-          message: inqMessage.trim(),
-        }),
+      const inquiry = await submitInquiryApi({
+        name: inqName.trim(),
+        phone: cleanDigits,
+        eventType: `${selectedPkg.name} (₹${selectedPkg.fullPriceInr.toLocaleString('en-IN')})`,
+        eventDate: inqDate || 'Flexible',
+        message: inqMessage.trim(),
       });
-      const data = await resp.json();
-      if (!resp.ok) {
-        setInqError(data.error || 'Could not submit inquiry.');
-        return;
-      }
-      setSubmittedInquiry(data.inquiry as ContactInquiry);
+      setSubmittedInquiry(inquiry);
       setInqName('');
       setInqPhone('');
       setInqDate('');
       setInqMessage('');
-    } catch {
-      setInqError('Network error while sending inquiry.');
+    } catch (err) {
+      setInqError(err instanceof Error ? err.message : 'Could not submit inquiry.');
     } finally {
       setInqSubmitting(false);
     }
@@ -182,22 +171,10 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
     setLookupError('');
     setLookupLoading(true);
     try {
-      const resp = await fetch('/api/bookings/lookup', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          bookingCode: lookupCode.trim(),
-          phoneLast4: lookupLast4.trim(),
-        }),
-      });
-      const data = await resp.json();
-      if (!resp.ok) {
-        setLookupError(data.error || 'Booking not found.');
-        return;
-      }
-      onReceiptFound(data.booking as BookingRecord);
-    } catch {
-      setLookupError('Unable to check booking right now.');
+      const booking = await lookupBookingApi(lookupCode.trim(), lookupLast4.trim());
+      onReceiptFound(booking);
+    } catch (err) {
+      setLookupError(err instanceof Error ? err.message : 'Unable to check booking right now.');
     } finally {
       setLookupLoading(false);
     }

@@ -114,7 +114,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     location: 'Mithila Village Aangan',
     year: '2026',
     aspectClass: 'md:col-span-2 md:row-span-2',
-    imageUrl: '/src/assets/images/village_mithila_wedding_1796962792199.jpg',
+    imageUrl: './src/assets/images/village_mithila_wedding_1796962792199.jpg',
     isFeatured: true,
     story:
       'Authentic Mithila village wedding rituals captured in the family courtyard with traditional pagri, Madhubani wall art, and sacred havan ceremonies.',
@@ -128,7 +128,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     location: 'Village Bamboo Mandap',
     year: '2026',
     aspectClass: 'md:col-span-1 md:row-span-1',
-    imageUrl: '/src/assets/images/village_mandap_rituals_1796962793577.jpg',
+    imageUrl: './src/assets/images/village_mandap_rituals_1796962793577.jpg',
     story:
       'Sacred Saat Pheras and Vedic rituals beneath a marigold-draped village mandap, preserving every blessing from elders and close relatives.',
   },
@@ -141,7 +141,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     location: 'Rural Wedding Grounds',
     year: '2026',
     aspectClass: 'md:col-span-1 md:row-span-1',
-    imageUrl: '/src/assets/images/wedding_drone_aerial_1796962793038.jpg',
+    imageUrl: './src/assets/images/wedding_drone_aerial_1796962793038.jpg',
     story:
       'Sweeping 4K aerial drone frames showcasing the glowing village pandal, festive shamiana, and illuminated lanes at twilight.',
   },
@@ -154,7 +154,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     location: 'Home Courtyard',
     year: '2026',
     aspectClass: 'md:col-span-1 md:row-span-2',
-    imageUrl: '/src/assets/images/village_mehndi_hands_1796962793686.jpg',
+    imageUrl: './src/assets/images/village_mehndi_hands_1796962793686.jpg',
     story:
       'Joyful Mehndi portraits highlighting intricate bridal henna artistry, vibrant green-yellow sarees, and unscripted laughter with family.',
   },
@@ -167,7 +167,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     location: 'Garden & Village Lawn',
     year: '2026',
     aspectClass: 'md:col-span-2 md:row-span-1',
-    imageUrl: '/src/assets/images/portfolio_haldi_candid_1796961881735.jpg',
+    imageUrl: './src/assets/images/portfolio_haldi_candid_1796961881735.jpg',
     story:
       'High-speed candid photography freezing marigold showers, turmeric blessings, and heartfelt family laughter during morning Haldi.',
   },
@@ -180,7 +180,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     location: 'Wedding Venue',
     year: '2026',
     aspectClass: 'md:col-span-2 md:row-span-1',
-    imageUrl: '/src/assets/images/hero_wedding_cinematic_1796961881123.jpg',
+    imageUrl: './src/assets/images/hero_wedding_cinematic_1796961881123.jpg',
     story:
       'Warm golden-hour couple portraits capturing genuine joy, traditional wedding attire, and timeless framing.',
   },
@@ -193,7 +193,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     location: 'Bridal Room',
     year: '2026',
     aspectClass: 'md:col-span-1 md:row-span-2',
-    imageUrl: '/src/assets/images/portfolio_bridal_portrait_1796961881214.jpg',
+    imageUrl: './src/assets/images/portfolio_bridal_portrait_1796961881214.jpg',
     story:
       'Detailed bridal portraits preserving heirloom jewelry, intricate embroidery, and serene pre-ceremony moments.',
   },
@@ -206,7 +206,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     location: 'Village Courtyard',
     year: '2026',
     aspectClass: 'md:col-span-2 md:row-span-1',
-    imageUrl: '/src/assets/images/village_family_group_1796962795213.jpg',
+    imageUrl: './src/assets/images/village_family_group_1796962795213.jpg',
     story:
       'Organized and relaxed multi-generational family group portraits ensuring grandparents, parents, and children all shine in crisp focus.',
   },
@@ -219,7 +219,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     location: 'Raj Studio Prints',
     year: '2026',
     aspectClass: 'md:col-span-1 md:row-span-1',
-    imageUrl: '/src/assets/images/wedding_album_sample_1796962795463.jpg',
+    imageUrl: './src/assets/images/wedding_album_sample_1796962795463.jpg',
     story:
       'Custom-designed lay-flat wedding albums printed on thick archival matte sheets with embossed gold covers.',
   },
@@ -232,7 +232,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     location: 'Lake & Heritage Ghat',
     year: '2026',
     aspectClass: 'md:col-span-1 md:row-span-1',
-    imageUrl: '/src/assets/images/portfolio_prewedding_sunset_1796961880646.jpg',
+    imageUrl: './src/assets/images/portfolio_prewedding_sunset_1796961880646.jpg',
     story:
       'Relaxed outdoor pre-wedding photography and teaser reels filmed during sunset with natural posing guidance.',
   },
@@ -245,7 +245,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     location: 'Reception & Village Baraat',
     year: '2026',
     aspectClass: 'md:col-span-1 md:row-span-1',
-    imageUrl: '/src/assets/images/portfolio_cinema_rig_1796961881216.jpg',
+    imageUrl: './src/assets/images/portfolio_cinema_rig_1796961881216.jpg',
     filmDuration: '4K Film',
     story:
       'Smooth stabilized cinematic wedding videography capturing folk songs, baraat energy, and emotional vidaai moments in 4K.',
@@ -259,7 +259,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     location: 'Raj Studio Floor',
     year: '2026',
     aspectClass: 'md:col-span-1 md:row-span-1',
-    imageUrl: '/src/assets/images/portfolio_studio_fashion_1796961881029.jpg',
+    imageUrl: './src/assets/images/portfolio_studio_fashion_1796961881029.jpg',
     story:
       'Crisp studio portrait photography and candid frames with controlled softbox lighting for engagement, portfolio, and family keepsakes.',
   },

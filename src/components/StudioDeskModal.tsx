@@ -42,18 +42,28 @@ export const StudioDeskModal: React.FC<StudioDeskModalProps> = ({
     setMapsLinkInput(studioInfo.mapsLink);
   }, [studioInfo]);
 
+  const [staticMode, setStaticMode] = useState(false);
+
   useEffect(() => {
     if (!isOpen) return;
-    fetch('/api/admin/status')
-      .then((r) => r.json())
-      .then((d: { configured: boolean }) => setConfigured(d.configured))
-      .catch(() => {});
+    fetch('./api/admin/status')
+      .then(async (r) => {
+        const ct = r.headers.get('content-type') || '';
+        if (!ct.includes('application/json')) {
+          setStaticMode(true);
+          return;
+        }
+        const d = (await r.json()) as { configured: boolean };
+        setStaticMode(false);
+        setConfigured(d.configured);
+      })
+      .catch(() => setStaticMode(true));
   }, [isOpen]);
 
   const fetchBookings = async (token: string) => {
     setLoadingBookings(true);
     try {
-      const resp = await fetch('/api/admin/bookings', {
+      const resp = await fetch('./api/admin/bookings', {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (resp.status === 401) {
@@ -75,12 +85,17 @@ export const StudioDeskModal: React.FC<StudioDeskModalProps> = ({
     setAuthError('');
     setAuthLoading(true);
     try {
-      const endpoint = configured ? '/api/admin/login' : '/api/admin/claim';
+      const endpoint = configured ? './api/admin/login' : './api/admin/claim';
       const resp = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ passcode }),
       });
+      const ct = resp.headers.get('content-type') || '';
+      if (!ct.includes('application/json')) {
+        setStaticMode(true);
+        return;
+      }
       const data = await resp.json();
       if (!resp.ok) {
         setAuthError(data.error || 'Authentication failed.');
@@ -163,7 +178,28 @@ export const StudioDeskModal: React.FC<StudioDeskModalProps> = ({
           <X className="w-4 h-4" />
         </button>
 
-        {!adminToken ? (
+        {staticMode ? (
+          <div className="max-w-lg mx-auto py-8 space-y-4 text-center">
+            <div className="w-11 h-11 rounded-xl bg-[#E5A93C]/15 border border-[#E5A93C]/40 flex items-center justify-center text-[#E5A93C] mx-auto">
+              <MessageCircle className="w-5 h-5" />
+            </div>
+            <h3 className="font-display text-2xl font-semibold text-[#FAF9F6]">
+              Static Hosting Mode Active
+            </h3>
+            <p className="text-xs text-[#A1A1AA] leading-relaxed">
+              This site is currently running on static hosting (such as GitHub Pages). Customer
+              bookings, UPI QR payments, inquiries, and reviews work locally in the visitor&apos;s
+              browser and send instant notifications directly to your WhatsApp ({studioInfo.phone}).
+            </p>
+            <button
+              type="button"
+              onClick={onClose}
+              className="px-5 py-2.5 rounded-xl bg-[#E5A93C] text-[#09090B] font-semibold text-xs hover:bg-[#F0BA52] cursor-pointer"
+            >
+              Close
+            </button>
+          </div>
+        ) : !adminToken ? (
           <form onSubmit={handleAuthSubmit} className="max-w-md mx-auto py-6 space-y-5">
             <div className="w-11 h-11 rounded-xl bg-[#E5A93C]/15 border border-[#E5A93C]/40 flex items-center justify-center text-[#E5A93C]">
               <Lock className="w-5 h-5" />

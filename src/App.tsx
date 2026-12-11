@@ -8,6 +8,7 @@ import { ShareQrModal } from './components/ShareQrModal';
 import { StudioDeskModal } from './components/StudioDeskModal';
 import { StudioLogo } from './components/StudioLogo';
 import { DEFAULT_STUDIO_INFO, PORTFOLIO_ITEMS, SHOOT_PACKAGES } from './data/studioData';
+import { fetchStudioAndReviews, SEED_REVIEWS } from './utils/studioApi';
 import type {
   BookingRecord,
   CreateOrderResponse,
@@ -34,10 +35,14 @@ export default function App() {
   const [reviews, setReviews] = useState<CustomerReview[]>(() => {
     try {
       const saved = localStorage.getItem(REVIEWS_CACHE_KEY);
-      return saved ? (JSON.parse(saved) as CustomerReview[]) : [];
+      if (saved) {
+        const parsed = JSON.parse(saved) as CustomerReview[];
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
     } catch {
-      return [];
+      // ignore storage errors
     }
+    return SEED_REVIEWS;
   });
 
   const [heroImageError, setHeroImageError] = useState(false);
@@ -48,35 +53,11 @@ export default function App() {
   const [shareQrOpen, setShareQrOpen] = useState(false);
 
   useEffect(() => {
-    fetch('/api/studio')
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: { studioInfo?: StudioInfo; packages?: ShootPackage[] } | null) => {
-        if (!data) return;
-        if (data.studioInfo) {
-          setStudioInfo(data.studioInfo);
-          try {
-            localStorage.setItem(STUDIO_CACHE_KEY, JSON.stringify(data.studioInfo));
-          } catch {
-            // ignore storage errors
-          }
-        }
-        if (Array.isArray(data.packages) && data.packages.length > 0) {
-          setPackages(data.packages);
-        }
-      })
-      .catch(() => {});
-
-    fetch('/api/reviews')
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: { reviews?: CustomerReview[] } | null) => {
-        if (data?.reviews) {
-          setReviews(data.reviews);
-          try {
-            localStorage.setItem(REVIEWS_CACHE_KEY, JSON.stringify(data.reviews));
-          } catch {
-            // ignore storage errors
-          }
-        }
+    fetchStudioAndReviews()
+      .then((res) => {
+        setStudioInfo(res.studioInfo);
+        setPackages(res.packages);
+        setReviews(res.reviews);
       })
       .catch(() => {});
   }, []);
@@ -327,7 +308,7 @@ export default function App() {
             <div className="lg:col-span-6 relative rounded-2xl overflow-hidden bg-[#131317] border border-white/10 min-h-[340px] sm:min-h-[440px]">
               {!heroImageError ? (
                 <img
-                  src="/src/assets/images/village_mithila_wedding_1796962792199.jpg"
+                  src="./src/assets/images/village_mithila_wedding_1796962792199.jpg"
                   alt="Raj Photo and Videography Studio traditional Mithila village wedding ceremony"
                   referrerPolicy="no-referrer"
                   onError={() => setHeroImageError(true)}

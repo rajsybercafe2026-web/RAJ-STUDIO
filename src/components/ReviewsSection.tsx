@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Star } from 'lucide-react';
 import type { CustomerReview, ShootPackage } from '../types';
+import { submitReviewApi } from '../utils/studioApi';
 
 interface ReviewsSectionProps {
   reviews: CustomerReview[];
@@ -44,30 +45,21 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({
 
     setSubmitting(true);
     try {
-      const resp = await fetch('/api/reviews', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          clientName: clientName.trim(),
-          eventType,
-          city: city.trim() || 'Client',
-          rating,
-          comment: comment.trim(),
-        }),
+      const review = await submitReviewApi({
+        clientName: clientName.trim(),
+        eventType,
+        city: city.trim() || 'Client',
+        rating,
+        comment: comment.trim(),
       });
-      const data = await resp.json();
-      if (!resp.ok) {
-        setError(data.error || 'Could not submit review.');
-        return;
-      }
-      onReviewAdded(data.review as CustomerReview);
+      onReviewAdded(review);
       setClientName('');
       setCity('');
       setComment('');
       setRating(5);
       setSuccessMsg('Thank you! Your review has been published.');
-    } catch {
-      setError('Network error while posting your review.');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not submit review.');
     } finally {
       setSubmitting(false);
     }

@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import type { BookingRecord, CreateOrderResponse, StudioInfo } from '../types';
+import { verifyBookingPaymentApi } from '../utils/studioApi';
 import { StudioLogo } from './StudioLogo';
 
 interface PaymentGatewayModalProps {
@@ -77,23 +78,14 @@ export const PaymentGatewayModal: React.FC<PaymentGatewayModalProps> = ({
     setError('');
     setVerifying(true);
     try {
-      const resp = await fetch('/api/payments/verify', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          bookingId: orderData.booking.id,
-          orderId: orderData.order.id,
-          ...payload,
-        }),
+      const booking = await verifyBookingPaymentApi({
+        bookingId: orderData.booking.id,
+        orderId: orderData.order.id,
+        ...payload,
       });
-      const data = await resp.json();
-      if (!resp.ok) {
-        setError(data.error || 'Payment verification failed.');
-        return;
-      }
-      onPaymentVerified(data.booking as BookingRecord);
-    } catch {
-      setError('Network error while verifying payment.');
+      onPaymentVerified(booking);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Payment verification failed.');
     } finally {
       setVerifying(false);
     }
